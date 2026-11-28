@@ -56,6 +56,15 @@ class UserRepositories {
 
     return result.rows[0] || null;
   }
+
+  async getUsersByUsername(username) {
+    const result = await this.pool.query({
+      text: 'SELECT id, username, fullname FROM users WHERE username LIKE $1',
+      values: [`%${username}%`],
+    });
+
+    return result.rows;
+  }
 }
 
 export default new UserRepositories();

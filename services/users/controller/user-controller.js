@@ -43,3 +43,20 @@ export const getUserById = async (req, res) => {
     data: user,
   });
 };
+
+export const getUsersByUsername = async (req, res) => {
+  const users = await UserRepositories.getUsersByUsername(req.query.username);
+
+  if (users.length === 0) {
+    return res.status(404).json({
+      status: 'failed',
+      message: 'User tidak ditemukan',
+    });
+  }
+
+  return res.status(200).json({
+    status: 'success',
+    message: 'User berhasil ditampilkan',
+    data: { users },
+  });
+};
